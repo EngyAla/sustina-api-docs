@@ -438,7 +438,7 @@ All endpoints require `ORG_ADMIN` role. The organization is automatically determ
 | `page` | integer | No | 1 | Page number (≥ 1) |
 | `limit` | integer | No | 10 | Items per page (1–100) |
 | `search` | string | No | — | Search by firstName, lastName, or email (case-insensitive) |
-| `departmentId` | UUID | No | — | Filter by department. ID from `GET /api/departments` |
+| `departmentId` | UUID | No | — | Filter by department. ID from `GET /api/data-management/overview` |
 | `status` | string | No | — | Filter: `PENDING`, `ACTIVE`, or `SUSPENDED` |
 
 **Response (200):**
@@ -499,7 +499,7 @@ All endpoints require `ORG_ADMIN` role. The organization is automatically determ
 | `firstName` | string | Yes | Non-empty, max 50 chars |
 | `lastName` | string | Yes | Non-empty, max 50 chars |
 | `email` | string | Yes | Valid email |
-| `departmentId` | UUID | Yes | Must be an active department in the same organization. From `GET /api/departments` |
+| `departmentId` | UUID | Yes | Must be an active department in the same organization. From `GET /api/data-management/overview` → `departments[].id` |
 | `permissionIds` | UUID[] | Yes | Non-empty, unique UUIDs. Must be active permissions in the same organization. From `GET /api/permissions` |
 
 **Success Response (201):**
